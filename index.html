@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkyWings Booking</title>
+<style>
+body{font-family:Arial;background:#e8efff;margin:0;padding:0;text-align:center;}
+.container{width:350px;margin:40px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2);}
+input, select, button{width:100%;padding:10px;margin:8px 0;font-size:16px;border-radius:6px;border:1px solid #999;}
+button{background:#0066ff;color:white;border:none;font-weight:bold;cursor:pointer;}
+button:hover{background:#0047b3;}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div class="container" id="step1">
+<h2>SkyWings Flight Booking</h2>
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="from" placeholder="From City">
+<input type="text" id="to" placeholder="To City">
+<input type="date" id="date">
+<select id="class">
+<option>Business Class</option>
+<option>First Class</option>
+<option>Private Suite</option>
+</select>
+<button id="searchBtn">Search Flights</button>
+</div>
+
+<div class="container hidden" id="step2">
+<h2>Select Flight</h2>
+<select id="flightList">
+<option value="29999">SKY-101 • Sunrise Business Jet — ₹29999</option>
+<option value="45999">SKY-202 • Royal First Class Express — ₹45999</option>
+<option value="89999">SKY-303 • Private Luxury SkySuite — ₹89999</option>
+</select>
+<button id="paymentBtn">Proceed to Payment</button>
+</div>
+
+<div class="container hidden" id="step3">
+<h2>Payment</h2>
+<p>Total Fare: <strong id="fare">₹0</strong></p>
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="CVV">
+<button id="payBtn">Pay Now</button>
+</div>
+
+<div class="container hidden" id="step4">
+<h2>Booking Confirmed ✅</h2>
+<p id="summary"></p>
+</div>
+
+<script>
+document.getElementById("searchBtn").onclick = function(){
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+document.getElementById("paymentBtn").onclick = function(){
+    document.getElementById("fare").innerText = "₹" + document.getElementById("flightList").value;
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+}
+
+document.getElementById("payBtn").onclick = function(){
+    document.getElementById("step3").classList.add("hidden");
+    document.getElementById("summary").innerText = "Payment Success ✅";
+    document.getElementById("step4").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
